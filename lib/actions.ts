@@ -6,7 +6,7 @@ import { revalidatePath } from "next/cache";
 import { PrismaClient } from "@prisma/client";
 import { prisma } from "@/lib/prisma"; // Assurez-vous que ce chemin est correct
 
-const ADMIN_PASSWORD = "afcharides080397$";
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD!; // Remplacez par votre mot de passe d'administration
 
 // Fonction de login
 export async function login(password: string) {

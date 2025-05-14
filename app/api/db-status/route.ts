@@ -1,7 +1,19 @@
 import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 
+export const dynamic = 'force-dynamic' // Ensure this route is dynamic
+export const revalidate = 0 // Prevent static generation
+
 export async function GET() {
+  // Don't run database queries during build
+  if (process.env.NEXT_PHASE === 'phase-production-build') {
+    return NextResponse.json({
+      connected: false,
+      error: "Database check skipped during build",
+      isBuildTime: true
+    })
+  }
+
   try {
     // Try a simple query to check connection
     await prisma.$queryRaw`SELECT 1`
@@ -24,11 +36,20 @@ export async function GET() {
     return NextResponse.json({
       connected: false,
       error: error instanceof Error ? error.message : "Unknown database error",
-    })
+    }, { status: 500 })
   }
 }
 
 export async function POST() {
+  // Don't run database mutations during build
+  if (process.env.NEXT_PHASE === 'phase-production-build') {
+    return NextResponse.json({
+      success: false,
+      error: "Database operations skipped during build",
+      isBuildTime: true
+    }, { status: 400 })
+  }
+
   try {
     // Check if there are any projects
     const projectCount = await prisma.project.count()
