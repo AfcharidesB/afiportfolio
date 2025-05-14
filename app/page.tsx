@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "fr_FR",
 
-    title: "Afcharides Botsy | Software Engineer",
+    title: "Afcharides Botsy | Dev web",
     description:
       "Software engineer with 5+ years experience building high-performance web and mobile applications that drive business growth.",
     siteName: "Afcharides Botsy Portfolio",
