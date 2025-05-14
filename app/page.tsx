@@ -8,7 +8,7 @@ import {
 import ClientPage from "./clientpage";
 
 export const metadata: Metadata = {
-  title: "John Doe | Software Engineer",
+  title: "Afcharides Botsy | Dev web",
   description:
     "Software engineer with 5+ years experience building high-performance web and mobile applications that drive business growth.",
   keywords: [
