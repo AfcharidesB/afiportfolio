@@ -141,7 +141,7 @@ export default function Home({ profile, projects, skills, experiences }: any) {
                     <div className="flex gap-3">
                       <Button size="sm" asChild>
                         <Link href={`/projects/${project.id}`}>
-                          View Details <ChevronRight className="ml-1 h-4 w-4" />
+                          Voir plus <ChevronRight className="ml-1 h-4 w-4" />
                         </Link>
                       </Button>
                       <Button size="sm" variant="outline" asChild>
@@ -167,7 +167,7 @@ export default function Home({ profile, projects, skills, experiences }: any) {
                 onClick={() => setShowAllProjects(!showAllProjects)}
                 className="flex items-center gap-2"
               >
-                {showAllProjects ? "Show Less" : "Show More Projects"}
+                {showAllProjects ? "Voir moins" : "Voir les autres"}
                 {!showAllProjects && <Plus className="h-4 w-4" />}
               </Button>
             </div>
